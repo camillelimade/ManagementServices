@@ -2,58 +2,84 @@
 Sistema de Gestão de Atividades e Serviços em JAVA. A aplicação deverá permitir o cadastro de clientes, funcionários e serviços, o
 gerenciamento de solicitações de atendimento e a consulta ao histórico de operações.
 ---
-# Checklist Geral
+## Objetivos 
 
-## Estrutura e Organização
-- [ ] Projeto organizado em pacotes
-- [ ] Classes com responsabilidades bem definidas
-- [ ] Código comentado e legível
+Desenvolver uma aplicação em Java 21 que contemple os principais conceitos de Orientação a Objetos, são eles:
 
-## Conceitos de POO
-- [ ] Classe abstrata `Pessoa` implementada
-- [ ] Classes `Cliente` e `Funcionario` extends `Pessoa`
-- [ ] Método abstrato `apresentarDados()` implementado
-- [ ] Polimorfismo aplicado com referência `Pessoa`
-- [ ] Encapsulamento com atributos `private`
-- [ ] Getters e setters implementados
-- [ ] Interface `Atendivel` criada e implementada
-- [ ] Interface `Gerenciavel<T>` criada e implementada
-- [ ] 
-## Estruturas de Dados
-- [ ] Fila (Queue) para solicitações FIFO
-- [ ] Lista (ArrayList) para clientes, funcionários e histórico
-- [ ] Pilha (Stack/Deque) para operações desfazíveis
-- [ ] (Opcional) Array para dados fixos
+- **Encapsulamento de atributos e métodos.** 
+- **Herança entre classes.**
+- **Polimorfismo por meio de sobrescrita de métodos.**
+- **Utilização de classes abstratas.**
+- **Implementação e utilização de interfaces.**
+- **Manipulação de estruturas de dados (filas, listas, pilhas ou arrays).**
+- **Relacionamento entre objetos.**
+- **Organização do código em classes e pacotes.**
 
-## Funcionalidades
-- [ ] Menu principal com 9 opções
-- [ ] Cadastro de clientes com validação
-- [ ] Cadastro de funcionários com validação
-- [ ] Registro de solicitações com validação
-- [ ] Realização de atendimento (iniciar/finalizar)
-- [ ] Consulta ao histórico de atendimentos
-- [ ] Desfazer última operação
-- [ ] Consulta à fila de atendimento
-- [ ] Listagem de clientes
-- [ ] Listagem de funcionários
+## Requisitos Funcionais
 
-## Regras de Negócio
-- [ ] CPF único (sem duplicatas)
-- [ ] Solicitação vinculada a cliente cadastrado
-- [ ] Solicitação não atendida mais de uma vez
-- [ ] Ordem de chegada respeitada (FIFO)
-- [ ] Funcionário responsável obrigatório
-- [ ] Apenas atendimentos iniciados podem ser finalizados
-- [ ] Histórico preserva atendimentos concluídos
-- [ ] Mensagem quando fila vazia
-- [ ] Mensagem quando não há clientes/funcionários
-- [ ] Consistência nas operações desfeitas
+1. **Cadastrar cliente**
+2. **Cadastrar funcionário**
+3. Registrar solicitação de atendimento
+4. Realizar próximo atendimento
+5. Consultar histórico de atendimentos
+6. Desfazer última operação
+7. Consultar fila de atendimento
+8. **Listar clientes cadastrados**
+9. **Listar funcionários cadastrados**
 
-## Tratamento de Erros
-- [ ] Tratamento de exceções
-- [ ] Validação de entradas
-- [ ] Mensagens de erro claras
+### Cadastro de Clientes:
 
-## Extras (Opcional)
-- [ ] Banco de dados (JDBC)
-- [ ] Interface gráfica (Java Swing)
+O sistema deve permitir o cadastro e consulta de clientes, com os demais atributos:
+
+- Código de identificação
+- Nome
+- CPF
+- Telefone
+- E-mail
+
+### Cadastro de Funcionários
+
+- Código de identificação
+- Nome
+- CPF
+- Matrícula
+- Cargo
+
+### Registro de solicitações de atendimento
+Os clientes poderão registrar solicitações de atendimento. Cada solicitação deverá possuir:
+- Número de identificação
+- Cliente solicitante
+- Descrição do problema
+- Data e hora da solicitação
+- Tipo de atendimento
+- Status: Pendente / Em andamento / Concluído.
+
+**OBS:** O sistema deverá organizar as solicitações em uma fila, respeitando a ordem de chegada (FIFO – First In, First Out). 
+
+### Realização do atendimento
+Quando um funcionário iniciar um atendimento, o sistema deve retirar a primeira solicitação da fila e associa-lá ao funcionário responsável.
+
+Ao finalizar o atendimento, o sistema deve atualizar o status para concluído e armazená-lo no histórico.
+
+### Histórico de atendimentos
+
+O sistema deve manter uma lista contendo todos os atendimentos realizados, permitindo consultar as seguintes informações:
+- Número da solicitação
+- Cliente atendido
+- Funcionário responsável
+- Descrição da solicitação
+- Data de realização
+- Status
+
+### Desfazer última operação
+  O sistema deverá implementar um mecanismo para desfazer a última operação realizada. Para isso, deverá utilizar uma estrutura de dados do tipo pilha (LIFO – Last In, First Out). Exemplo: se um atendimento for iniciado indevidamente, o sistema poderá desfazer essa operação, retornando a solicitação à fila de atendimento, desde que a operação ainda possa ser revertida. O aluno deverá definir quais operações poderão ser desfeitas e implementar as regras necessárias para preservar a consistência dos dados. 
+
+---
+# Requisitos de orientação a objetos
+## Classes abstratas e herança
+O sistema deverá possuir uma classe abstrata denominada Pessoa, que representará os atributos e comportamentos comuns a clientes e funcionários, ela deve possuir:  
+
+- código,
+- nome
+- CPF. 
+
