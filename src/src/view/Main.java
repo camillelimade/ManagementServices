@@ -10,6 +10,7 @@ public class Main {
     ArrayList<Funcionario> funcionarios = new ArrayList<>();
     // instancia variavel de leitura
     Scanner scan = new Scanner(System.in);
+
     public  void exibirMenu(){
         //Variável escolha usada nas escolhas do usuário em estruturas para decidir oque será feito ou não
         int escolha;
@@ -27,22 +28,34 @@ public class Main {
             switch (escolha) {
                 case 1:
                     System.out.println("----- CLIENTE -----");
-                    Cadastros(escolha);
+                    Registrar(escolha);
                     System.out.println("------------------");
                     break;
                 case 2:
                     System.out.println("----- FUNCIONARIO -----");
-                    Cadastros(escolha);
+                    Registrar(escolha);
                     System.out.println("------------------");
                     break;
+                case 3:
+                    System.out.println("---------------------------");
+                    System.out.println("1. Para listar clientes.");
+                    System.out.println("2. Para listar funcionarios.");
+                    System.out.println("---------------------------");
+                    escolha = scan.nextInt();
+                    if (escolha == 1) {
+                        Cliente.listarTodos();
+                    }  else if (escolha == 2) {
+                        Funcionario.listarTodos();
+                    }
             }
         } while (escolha != 0); //Finaliza as entradas uma vez que o usuário digita 0
     }
     // Função que registra um Cliente OU Funcionário
-    public void Cadastros(int escolha){
+    public void Registrar(int escolha) {
         //Estrutura que decide se será inserido Cliente OU Funcionário
         System.out.print("Codigo: ");
-        String codigo = scan.nextLine();
+        int codigo = scan.nextInt();
+        scan.nextLine();
         System.out.print("Nome: ");
         String nome = scan.nextLine();
         System.out.print("CPF: ");
@@ -51,14 +64,17 @@ public class Main {
             System.out.print("Telefone: ");
             String telefone = scan.nextLine();
             System.out.print("Email:");
-            String email= scan.nextLine();
-            clientes.add(new Cliente(codigo, nome, cpf, telefone, email));
+            String email = scan.nextLine();
+            Cliente C = new Cliente(codigo, nome, cpf, telefone, email);
+            C.cadastrar(C);
+
         } else if (escolha == 2) {
             System.out.print("Matricula: ");
             String matricula = scan.nextLine();
             System.out.print("Cargo: ");
             String cargo = scan.nextLine();
-            funcionarios.add(new Funcionario(codigo, nome, cpf, matricula, cargo));
+            Funcionario F = new Funcionario(codigo, nome, cpf, matricula, cargo);
+            F.cadastrar(F);
         }
     }
     public static void main(String[] args) {
