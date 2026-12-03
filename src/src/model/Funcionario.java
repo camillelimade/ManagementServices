@@ -1,10 +1,12 @@
 package model;
 
-public class Funcionario extends Pessoa{
+import java.util.ArrayList;
+
+public class Funcionario extends Pessoa {
     private String matricula;
     private String cargo;
 
-    public Funcionario(String codigo, String nome, String cpf, String matricula, String cargo) {
+    public Funcionario(int codigo, String nome, String cpf, String matricula, String cargo) {
         super(codigo, nome, cpf);
         this.matricula = matricula;
         this.cargo = cargo;
@@ -26,4 +28,49 @@ public class Funcionario extends Pessoa{
         this.cargo = cargo;
     }
 
+    private static ArrayList<Funcionario> funcionarios = new ArrayList<>();
+
+    @Override
+    //Função que cadastra um funcionario.
+    public void cadastrar(Pessoa p) {
+        //if (p instanceof Funcionario) {
+        Funcionario f = (Funcionario) p;
+        funcionarios.add(f);
+        System.out.println("Funcionário cadastrado com sucesso!");
+        //}
+    }
+
+    @Override
+    public void remover(int codigo) {
+    }
+
+    @Override
+    public Pessoa consultar(int codigo) {
+        for (int i = 0; i < funcionarios.size(); i++) {
+            if (funcionarios.get(i).getCodigo() == (codigo)) {
+                return funcionarios.get(i);
+            }
+        }
+        return null;
+    }
+
+    private static final Funcionario auxiliar = new Funcionario(0, "", "", "", "");
+
+    public static void listarTodos() {
+        auxiliar.listar();
+    }
+
+    @Override
+    public void listar() {
+        for (int i = 0; i < funcionarios.size(); i++) {
+            Funcionario f = funcionarios.get(i);
+            System.out.println("------------------");
+            System.out.println("Código: " + f.getCodigo());
+            System.out.println("Nome: " + f.getNome());
+            System.out.println("CPF: " + f.getCpf());
+            System.out.println("Telefone: " + f.getMatricula());
+            System.out.println("Email: " + f.getCargo());
+            System.out.println("------------------");
+        }
+    }
 }
