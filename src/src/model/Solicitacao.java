@@ -2,15 +2,11 @@ package model;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.Queue;
-import java.util.LinkedList;
-import java.util.ArrayList;
 
 
-public class Solicitacao implements Atendivel, Gerenciavel{
+public class Solicitacao{
     private int id;
-    private int proximoId = 1;
+    private static int proximoId = 1;
     private int clienteEmissor;
     private String funcionarioAtendente;
     private String desc;
@@ -18,14 +14,12 @@ public class Solicitacao implements Atendivel, Gerenciavel{
     private String tipo;
     private String status = "pendente";
 
-    public Solicitacao(int id, Pessoa cliente, Funcionario funcionario, String desc,LocalDate dataHora, String tipo, String status){
+    public Solicitacao(int id, Pessoa cliente, String desc,LocalDate dataHora, String tipo, String status){
         this.id = proximoId++;
         this.clienteEmissor = cliente.getCodigo();
-        this.funcionarioAtendente = funcionario.getMatricula();
         this.desc = desc;
         this.dataHora = dataHora;
         this.tipo = tipo;
-        this.status = status;
     }
 
     public int getId(){
@@ -36,7 +30,10 @@ public class Solicitacao implements Atendivel, Gerenciavel{
         return desc;
     }
 
-    public void setDesc(){
+    public String getFuncionarioAtendente() { return funcionarioAtendente; }
+    public void setFuncionarioAtendente(String matricula) { this.funcionarioAtendente = matricula; }
+
+    public void setDesc(String desc){
         this.desc = desc;
     }
 
@@ -64,18 +61,7 @@ public class Solicitacao implements Atendivel, Gerenciavel{
         this.tipo = tipo;
     }
 
-   private static Queue<Solicitacao> solicitacoes = new LinkedList<>();
-   private static ArrayList<Solicitacao> historico = new Arraylist<>();
-
-    @Override
-    public void cadastrar(Solicitacao s){
-        solicitacoes.offer(s);
+    public void concluir() {
+        this.status = "concluído";
     }
-
-    @Override
-    public void remover(){
-        solicitacoes.poll();
-    }
-
-
 }

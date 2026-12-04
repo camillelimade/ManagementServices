@@ -1,0 +1,71 @@
+package controller;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Queue;
+
+import model.Funcionario;
+import model.Pessoa;
+import model.Solicitacao;
+import model.interfaces.Atendivel;
+import model.interfaces.Gerenciavel;
+
+public class SolicitacaoController implements Atendivel, Gerenciavel<Solicitacao>{
+    private Queue<Solicitacao> fila = new LinkedList<>();
+    private final List<Solicitacao> historico =  new ArrayList<>();
+    private Solicitacao emAtendimento;
+
+    @Override
+    public void iniciarAtendimento(Funcionario funcionario){
+        if(emAtendimento!=null){
+            throw new IllegalStateException("Ja existe um atendimento em andamento");
+        }
+        Solicitacao s = fila.poll();
+        if(s==null){
+            throw new IllegalStateException("Nao ha solicitacoes na fila");
+        }
+        s.iniciarAtendimento(funcionario);
+        emAtendimento = s;
+    }
+
+    @Override
+    public void finalizarAtendimento(){
+        if(emAtendimento==null){
+            throw new IllegalStateException("Nenhum atendimento em andamento");
+        }
+        emAtendimento.concluir();
+        historico.add(emAtendimento);
+        emAtendimento = null;
+    }
+
+    @Override
+    public void cadastrar(Pessoa cliente, String desc, String tipo){
+        Solicitacao s = new Solicitacao(cliente, desc, LocalDate.now(), tipo);
+        fila.offer(s);
+        return s;
+    }
+
+    @Override
+    public void remover(int codigo){
+        fila.removeIf(s -> s.getId() == codigo);
+    }
+
+    @Override
+    public Solicitacao consultar(int codigo) {
+        for (Solicitacao s : fila) {
+            if (s.getId() == codigo) return s;
+        }
+        for (Solicitacao s : historico) {
+            if (s.getId() == codigo) return s;
+        }
+        return null;
+    }
+
+    @Override
+    public List<Solicitacao> listar() { // lista a fila
+        return Collections.unmodifiableList(new ArrayList<>(fila));
+    }
+}
