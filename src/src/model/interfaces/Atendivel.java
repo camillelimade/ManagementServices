@@ -1,5 +1,4 @@
 package model.interfaces;
-
 import model.Funcionario;
 
 public interface Atendivel {
