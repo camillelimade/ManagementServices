@@ -1,9 +1,11 @@
 # 1. ManagementServices
+
 Sistema de Gestão de Atividades e Serviços em JAVA. A aplicação deverá permitir o cadastro de clientes, funcionários e serviços, o
 gerenciamento de solicitações de atendimento e a consulta ao histórico de operações.
+
 ---
 ## 2. Objetivos 
-
+**Aplicados:**
 Desenvolver uma aplicação em Java 21 que contemple os principais conceitos de Orientação a Objetos, são eles:
 
 - **Encapsulamento de atributos e métodos.** 
@@ -19,16 +21,16 @@ Desenvolver uma aplicação em Java 21 que contemple os principais conceitos de 
 
 1. **Cadastrar cliente**
 2. **Cadastrar funcionário**
-3. Registrar solicitação de atendimento
-4. Realizar próximo atendimento
-5. Consultar histórico de atendimentos
+3. **Registrar solicitação de atendimento**
+4. **Realizar próximo atendimento**
+5. **Consultar histórico de atendimentos**
 6. Desfazer última operação
-7. Consultar fila de atendimento
+7. **Consultar fila de atendimento**
 8. **Listar clientes cadastrados**
 9. **Listar funcionários cadastrados**
 
 ### 3.1. Cadastro de Clientes:
-
+**Aplicado:**
 O sistema deve permitir o cadastro e consulta de clientes, com os demais atributos:
 
 - Código de identificação
@@ -38,7 +40,7 @@ O sistema deve permitir o cadastro e consulta de clientes, com os demais atribut
 - E-mail
 
 ### 3.2. Cadastro de Funcionários
-
+**Aplicado:**
 - Código de identificação
 - Nome
 - CPF
@@ -46,6 +48,7 @@ O sistema deve permitir o cadastro e consulta de clientes, com os demais atribut
 - Cargo
 
 ### 3.3. Registro de solicitações de atendimento
+**Aplicado:**
 Os clientes poderão registrar solicitações de atendimento. Cada solicitação deverá possuir:
 - Número de identificação
 - Cliente solicitante
@@ -57,12 +60,13 @@ Os clientes poderão registrar solicitações de atendimento. Cada solicitação
 **OBS:** O sistema deverá organizar as solicitações em uma fila, respeitando a ordem de chegada (FIFO – First In, First Out). 
 
 ### 3.4. Realização do atendimento
+**Aplicado:**
 Quando um funcionário iniciar um atendimento, o sistema deve retirar a primeira solicitação da fila e associa-lá ao funcionário responsável.
 
 Ao finalizar o atendimento, o sistema deve atualizar o status para concluído e armazená-lo no histórico.
 
 ### 3.5. Histórico de atendimentos
-
+**Aplicado:**
 O sistema deve manter uma lista contendo todos os atendimentos realizados, permitindo consultar as seguintes informações:
 - Número da solicitação
 - Cliente atendido
@@ -80,7 +84,7 @@ O sistema deve manter uma lista contendo todos os atendimentos realizados, permi
 **Aplicado:**
 O sistema deverá possuir uma classe abstrata denominada Pessoa, que representará os atributos e comportamentos comuns a clientes e funcionários, ela deve possuir esses atributos e seus get e setters:  
 
-  - código 
+- código 
 - nome
 - CPF. 
 
@@ -110,7 +114,7 @@ Elas irão ser utilizadas com as operações de:
 ## 5. Regras de negócio
 
 O sistema deve seguir essas regras ao fim do desenvolvimento.
-1. Não será permitido cadastrar duas pessoas com o mesmo CPF. 
+**1. Não será permitido cadastrar duas pessoas com o mesmo CPF. **
 2. Toda solicitação deverá estar associada a um cliente previamente cadastrado. 
 3. Uma solicitação não poderá ser atendida mais de uma vez. 
 4. Os atendimentos deverão respeitar a ordem de chegada das solicitações.
