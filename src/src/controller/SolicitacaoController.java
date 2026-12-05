@@ -10,8 +10,6 @@ import java.util.Queue;
 import model.Funcionario;
 import model.Pessoa;
 import model.Solicitacao;
-import model.interfaces.Atendivel;
-import model.interfaces.Gerenciavel;
 
 public class SolicitacaoController implements Atendivel, Gerenciavel<Solicitacao>{
     private Queue<Solicitacao> fila = new LinkedList<>();
@@ -65,8 +63,15 @@ public class SolicitacaoController implements Atendivel, Gerenciavel<Solicitacao
     }
 
     @Override
-    public List<Solicitacao> listar() { // lista a fila
-        return Collections.unmodifiableList(new ArrayList<>(fila));
+    public void listar() { // lista a fila
+        for(Solicitacao s : fila){
+            printf("Numero da Solicitacao: " + s.getId()
+                    + "\nCliente atendido: " + s.getClienteEmissor()
+                    + "\nDescricao: " + s.getDesc()
+                    + "\nData da emissao: " + s.getDataHora
+                    + "\nTipo de atendimento: " + s.getTipo()
+                    + "\nStatus: " + s.getStatus());
+        }
     }
 
     public Solicitacao consultarHistorico(int numeroSolicitacao){
@@ -80,11 +85,11 @@ public class SolicitacaoController implements Atendivel, Gerenciavel<Solicitacao
 
     public String detalharAtendimento(Solicitacao s){
         return "Numero da Solicitacao: " + s.getId()
-                + "\nCliente atendido: " + s.getClienteEsmissor()
+                + "\nCliente atendido: " + s.getClienteEmissor()
                 + "\nFuncionario responsavel: " + s.getFuncionarioAtendente()
                 + "\nDescricao: " + s.getDesc()
                 + "\nTipo de atendimento: " + s.getTipo()
                 + "\nData da realizacao: " + s.getDataRealizacao()
-                + "\nStatus: " + s.getStatus;
+                + "\nStatus: " + s.getStatus();
     }
 }

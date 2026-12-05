@@ -15,7 +15,7 @@ public class Solicitacao{
     private String status = "pendente";
     private LocalDate dataRealizacao;
 
-    public Solicitacao(int id, Pessoa cliente, String desc,LocalDate dataHora, String tipo, String status){
+    public Solicitacao(Pessoa cliente, String desc,LocalDate dataHora, String tipo){
         this.id = proximoId++;
         this.clienteEmissor = cliente.getCodigo();
         this.desc = desc;
