@@ -33,11 +33,22 @@ public class Funcionario extends Pessoa {
     @Override
     //Função que cadastra um funcionario.
     public void cadastrar(Pessoa p) {
-        //if (p instanceof Funcionario) {
+        // cria uma instancia de Funcionario chamada f, e converte a instancia p de Pessoa para Cliente com cast.
         Funcionario f = (Funcionario) p;
-        funcionarios.add(f);
-        System.out.println("Funcionário cadastrado com sucesso!");
-        //}
+        // verifica se há ou não um cliente com esse cpf
+        boolean cpfDuplicado = false;
+        for (int i = 0; i < funcionarios.size(); i++) {
+            if (f.getCpf().equalsIgnoreCase((funcionarios.get(i).getCpf()))) {
+                cpfDuplicado = true;
+                break;
+            }
+        }
+        if (cpfDuplicado){
+            System.out.println("Erro de cadastro: Esse CPF já foi cadastrado, tente novamente.");
+        }else{
+            funcionarios.add(f);
+            System.out.println("Funcionário cadastrado com sucesso!");
+        }
     }
 
     @Override

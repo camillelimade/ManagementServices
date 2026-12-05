@@ -35,11 +35,24 @@ public class Cliente extends Pessoa {
     @Override
     //Função que cadastra um cliente.
     public void cadastrar(Pessoa p) {
-        //if (p instanceof Cliente) {
+        // cria uma instancia de Cliente chamada c, e converte a instancia p de Pessoa para Cliente com cast.
         Cliente c = (Cliente) p;
-        clientes.add(c);
-        System.out.println("Cliente cadastrado com sucesso!");
-        //}
+        // verifica se há ou não um cliente com esse cpf
+        boolean cpfDuplicado = false;
+        for (int i = 0; i < clientes.size(); i++) {
+            if (c.getCpf().equalsIgnoreCase((clientes.get(i).getCpf()))) {
+                cpfDuplicado = true;
+                break;
+            }
+        }
+        if (cpfDuplicado){
+            System.out.println("Erro de cadastro: Esse CPF já foi cadastrado, tente novamente.");
+        }else {
+            // por fim c já está pronta para ser adicionada como Cliente no array, e é isso que ocorre.
+            clientes.add(c);
+            // por ser uma função void o sistema já verifica e retorna a conclusão de sucesso.
+            System.out.println("Cliente cadastrado com sucesso!");
+        }
     }
 
     @Override
