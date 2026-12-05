@@ -13,6 +13,7 @@ public class Solicitacao{
     private LocalDate dataHora;
     private String tipo;
     private String status = "pendente";
+    private LocalDate dataRealizacao;
 
     public Solicitacao(int id, Pessoa cliente, String desc,LocalDate dataHora, String tipo, String status){
         this.id = proximoId++;
@@ -63,5 +64,10 @@ public class Solicitacao{
 
     public void concluir() {
         this.status = "concluído";
+        this.dataRealizacao = LocalDate.now();
+    }
+
+    public LocalDate getDataRealizacao(){
+        return dataRealizacao;
     }
 }

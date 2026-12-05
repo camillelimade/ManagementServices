@@ -68,4 +68,23 @@ public class SolicitacaoController implements Atendivel, Gerenciavel<Solicitacao
     public List<Solicitacao> listar() { // lista a fila
         return Collections.unmodifiableList(new ArrayList<>(fila));
     }
+
+    public Solicitacao consultarHistorico(int numeroSolicitacao){
+        for(Solicitacao s : historico){
+            if(s.getId() == numeroSolicitacao){
+                return s;
+            }
+        }
+        return null;
+    }
+
+    public String detalharAtendimento(Solicitacao s){
+        return "Numero da Solicitacao: " + s.getId()
+                + "\nCliente atendido: " + s.getClienteEsmissor()
+                + "\nFuncionario responsavel: " + s.getFuncionarioAtendente()
+                + "\nDescricao: " + s.getDesc()
+                + "\nTipo de atendimento: " + s.getTipo()
+                + "\nData da realizacao: " + s.getDataRealizacao()
+                + "\nStatus: " + s.getStatus;
+    }
 }
