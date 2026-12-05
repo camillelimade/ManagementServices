@@ -1,4 +1,4 @@
-# 1. ManagementServices
+<img width="914" height="514" alt="image" src="https://github.com/user-attachments/assets/a99142c8-4bfa-4ec5-8826-4dd5af5b8d87" /># 1. ManagementServices
 
 Sistema de Gestão de Atividades e Serviços em JAVA. A aplicação deverá permitir o cadastro de clientes, funcionários e serviços, o
 gerenciamento de solicitações de atendimento e a consulta ao histórico de operações.
@@ -114,13 +114,13 @@ Elas irão ser utilizadas com as operações de:
 ## 5. Regras de negócio
 
 O sistema deve seguir essas regras ao fim do desenvolvimento.
-**1. Não será permitido cadastrar duas pessoas com o mesmo CPF. **
+1. **Não será permitido cadastrar duas pessoas com o mesmo CPF.**
 2. Toda solicitação deverá estar associada a um cliente previamente cadastrado. 
-3. Uma solicitação não poderá ser atendida mais de uma vez. 
-4. Os atendimentos deverão respeitar a ordem de chegada das solicitações.
-5. Um atendimento deverá possuir um funcionário responsável. 
-6. Somente atendimentos iniciados poderão ser finalizados.
-7. O histórico deverá preservar os atendimentos concluídos. 
-8. O sistema deverá informar quando a fila estiver vazia. 
-9. O sistema deverá informar quando não existirem clientes ou funcionários cadastrados.
+3. **Uma solicitação não poderá ser atendida mais de uma vez.**
+4. **Os atendimentos deverão respeitar a ordem de chegada das solicitações.**
+5. **Um atendimento deverá possuir um funcionário responsável.**
+6. **Somente atendimentos iniciados poderão ser finalizados.**
+7. **O histórico deverá preservar os atendimentos concluídos.**
+8. **O sistema deverá informar quando a fila estiver vazia.**
+9. **O sistema deverá informar quando não existirem clientes ou funcionários cadastrados.**
 10. As operações desfeitas deverão respeitar as regras de consistência do sistema
