@@ -1,4 +1,4 @@
-<img width="914" height="514" alt="image" src="https://github.com/user-attachments/assets/a99142c8-4bfa-4ec5-8826-4dd5af5b8d87" /># 1. ManagementServices
+# 1. ManagementServices
 
 Sistema de Gestão de Atividades e Serviços em JAVA. A aplicação deverá permitir o cadastro de clientes, funcionários e serviços, o
 gerenciamento de solicitações de atendimento e a consulta ao histórico de operações.
