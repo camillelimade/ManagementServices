@@ -77,9 +77,15 @@ O sistema deve manter uma lista contendo todos os atendimentos realizados, permi
 ---
 # Requisitos de orientação a objetos
 ## Classes abstratas e herança
-O sistema deverá possuir uma classe abstrata denominada Pessoa, que representará os atributos e comportamentos comuns a clientes e funcionários, ela deve possuir:  
+O sistema deverá possuir uma classe abstrata denominada Pessoa, que representará os atributos e comportamentos comuns a clientes e funcionários, ela deve possuir esses atributos e seus get e setters:  
 
-- código,
+- código 
 - nome
 - CPF. 
+
+## Poliformismo
+O sistema deve utilizar polimorfismo para permitir que objetos de diferentes classes sejam tratados por meio de uma referência do tipo `Pessoa`.
+
+## Encapsulamento
+Todos os atributos das classes deverão ser declarados como privados (`private`) 
 

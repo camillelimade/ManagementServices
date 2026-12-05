@@ -2,9 +2,9 @@ package model;
 import model.interfaces.Gerenciavel;
 
 public abstract class Pessoa implements Gerenciavel<Pessoa> {
-    int codigo;
-    String nome;
-    String cpf;
+    private int codigo;
+    private String nome;
+    private String cpf;
 
     public Pessoa(int codigo, String nome, String cpf) {
         this.codigo = codigo;

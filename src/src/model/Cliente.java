@@ -3,8 +3,8 @@ package model;
 import java.util.ArrayList;
 
 public class Cliente extends Pessoa {
-    String telefone;
-    String email;
+    private String telefone;
+    private String email;
 
     public Cliente(int codigo, String nome, String cpf, String telefone, String email) {
         super(codigo, nome, cpf);
