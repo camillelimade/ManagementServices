@@ -1,57 +1,76 @@
 package model;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-
 
 public class Solicitacao{
     private int id;
     private static int proximoId = 1;
-    private int clienteEmissor;
-    private String funcionarioAtendente;
-    private String desc;
-    private LocalDate dataHora;
-    private String tipo;
-    private String status = "pendente";
-    private LocalDate dataRealizacao;
+    // relacionamento entre objetos, recebe a instancia do Cliente e Funcionario
 
-    public Solicitacao(Pessoa cliente, String desc,LocalDate dataHora, String tipo){
+    private Cliente cliente;
+    private Funcionario funcionarioAtendente;
+
+    private String desc;
+    private LocalDateTime dataHora;
+    private String tipo;
+    private StatusSolicitacao status;
+    private LocalDateTime dataRealizacao;
+
+    public Solicitacao(Cliente cliente, String desc, String tipo){
         this.id = proximoId++;
-        this.clienteEmissor = cliente.getCodigo();
+        this.cliente = cliente;
         this.desc = desc;
-        this.dataHora = dataHora;
+        this.dataHora = LocalDateTime.now();
         this.tipo = tipo;
+        this.status = StatusSolicitacao.PENDENTE;
     }
 
-    public int getId(){
+    public int getId() {
         return id;
     }
 
-    public String getDesc(){
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public static int getProximoId() {
+        return proximoId;
+    }
+
+    public static void setProximoId(int proximoId) {
+        Solicitacao.proximoId = proximoId;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    public Funcionario getFuncionarioAtendente() {
+        return funcionarioAtendente;
+    }
+
+    public void setFuncionarioAtendente(Funcionario funcionarioAtendente) {
+        this.funcionarioAtendente = funcionarioAtendente;
+    }
+
+    public String getDesc() {
         return desc;
     }
 
-    public String getFuncionarioAtendente() { return funcionarioAtendente; }
-    public void setFuncionarioAtendente(String matricula) { this.funcionarioAtendente = matricula; }
-
-    public void setDesc(String desc){
+    public void setDesc(String desc) {
         this.desc = desc;
     }
 
-    public LocalDate getDataHora() {
+    public LocalDateTime getDataHora() {
         return dataHora;
     }
 
-    public void setDataHora(LocalDate dataHora) {
+    public void setDataHora(LocalDateTime dataHora) {
         this.dataHora = dataHora;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public void setStatus(String status) {
-        this.status = status;
     }
 
     public String getTipo() {
@@ -62,12 +81,24 @@ public class Solicitacao{
         this.tipo = tipo;
     }
 
-    public void concluir() {
-        this.status = "concluído";
-        this.dataRealizacao = LocalDate.now();
+    public StatusSolicitacao getStatus() {
+        return status;
     }
 
-    public LocalDate getDataRealizacao(){
+    public void setStatus(StatusSolicitacao status) {
+        this.status = status;
+    }
+
+    public LocalDateTime getDataRealizacao() {
         return dataRealizacao;
+    }
+
+    public void setDataRealizacao(LocalDateTime dataRealizacao) {
+        this.dataRealizacao = dataRealizacao;
+    }
+
+    public void concluir() {
+        this.status = StatusSolicitacao.CONCLUIDO;
+        this.dataRealizacao = LocalDateTime.now();
     }
 }
