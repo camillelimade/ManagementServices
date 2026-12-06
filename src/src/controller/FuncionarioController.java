@@ -10,25 +10,20 @@ public class FuncionarioController implements Gerenciavel<Funcionario> {
         for (Funcionario f: funcionarios){
             if (f.getCpf().equalsIgnoreCase(funcionarioNovo.getCpf())){
                 System.out.printf("Erro: Já existe um funcionario com esse CPF, tente novamente");
+                return;
             }
-            return;
         }
         funcionarios.add(funcionarioNovo);
         System.out.println("Funcionário cadastrado com sucesso!");
     }
     @Override
     public void remover(int codigo) {
-        if (funcionarios.isEmpty()){
-            System.out.printf("Erro: Não foram encontrados clientes cadastrados no sistema, tente novamente");
-            return;
+        boolean removido = funcionarios.removeIf(f -> f.getCodigo() == codigo);
+        if (removido) {
+            System.out.println("Funcionario do codigo " + codigo + " removido com sucesso!");
+        } else {
+            System.out.println("Funcionario não encontrado.");
         }
-        for (Funcionario f: funcionarios){
-            if (f.getCodigo() == codigo){
-                funcionarios.remove(f);
-                System.out.printf("Funcionario do codigo " + codigo + ", removido com sucesso!");
-            }
-        }
-        System.out.printf("Funcionario não encontrado, verifique a listagem e tente novamente");
     }
     @Override
     public Funcionario consultar(int codigo) {
@@ -46,18 +41,18 @@ public class FuncionarioController implements Gerenciavel<Funcionario> {
     }
     @Override
     public void listar() {
-        for (int i = 0; i < funcionarios.size(); i++) {
             if (funcionarios.isEmpty()){
                 System.out.printf("Erro: Não foram encontrados funcionarios cadastrados no sistema, tente novamente");
                 return;
             }
+        for (int i = 0; i < funcionarios.size(); i++) {
             Funcionario f = funcionarios.get(i);
             System.out.println("------------------");
             System.out.println("Código: " + f.getCodigo());
             System.out.println("Nome: " + f.getNome());
             System.out.println("CPF: " + f.getCpf());
-            System.out.println("Telefone: " + f.getMatricula());
-            System.out.println("Email: " + f.getCargo());
+            System.out.println("Matricula: " + f.get());
+            System.out.println("Cargo: " + f.getCargo());
             System.out.println("------------------");
         }
     }

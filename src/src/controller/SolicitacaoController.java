@@ -10,6 +10,14 @@ public class SolicitacaoController implements Atendivel, Gerenciavel<Solicitacao
     private final Deque<Solicitacao> pilhaDesfazer = new ArrayDeque<>();
     private Solicitacao emAtendimento;
 
+    public SolicitacaoController(ClienteController clienteController, FuncionarioController funcionarioController) {
+        
+    }
+
+    public SolicitacaoController() {
+
+    }
+
     @Override
     public void cadastrar(Solicitacao s) {
         fila.offer(s);

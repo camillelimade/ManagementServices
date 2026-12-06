@@ -14,6 +14,7 @@ public abstract class Pessoa  {
     protected Pessoa(){
 
     }
+    public abstract void apresentarDados();
 
     public int getCodigo() {
         return codigo;

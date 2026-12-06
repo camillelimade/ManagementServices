@@ -19,17 +19,12 @@ public class ClienteController implements Gerenciavel<Cliente> {
     }
     @Override
     public void remover(int codigo) {
-        if (clientes.isEmpty()){
-            System.out.printf("Erro: Não foram encontrados clientes cadastrados no sistema, tente novamente");
-            return;
+        boolean removido = clientes.removeIf(c -> c.getCodigo() == codigo);
+        if (removido) {
+            System.out.println("Cliente do código " + codigo + " removido com sucesso!");
+        } else {
+            System.out.println("Cliente não encontrado.");
         }
-        for (Cliente c: clientes){
-            if (c.getCodigo() == codigo){
-                clientes.remove(c);
-                System.out.printf("Cliente do código " + codigo + ", removido com sucesso!");
-            }
-        }
-        System.out.printf("Cliente não encontrado, verifique a listagem e tente novamente");
     }
     @Override
     public Cliente consultar(int codigo) {

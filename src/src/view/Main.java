@@ -1,58 +1,78 @@
 package view;
-import model.Cliente;
-import model.Funcionario;
 
-import java.util.ArrayList;
+import model.*;
+import controller.*;
 import java.util.Scanner;
 
 public class Main {
-    ArrayList<Cliente> clientes = new ArrayList<>();
-    ArrayList<Funcionario> funcionarios = new ArrayList<>();
-    // instancia variavel de leitura
     Scanner scan = new Scanner(System.in);
 
-    public  void exibirMenu(){
-        //Variável escolha usada nas escolhas do usuário em estruturas para decidir oque será feito ou não
-        int escolha;
-        // Função que imprime o menu de opções
-        System.out.println("------ MENU ------");
-        System.out.println("0. Encerrar");
-        System.out.println("1. Cadastrar Cliente");
-        System.out.println("2. Cadastrar Funcionario");
-        //Coloquei apenas as opções que já estão disponíveis
-        System.out.println("------------------");
-        System.out.println("Digite o número da opção: ");
+    private ClienteController clienteController = new ClienteController();
+    private FuncionarioController funcionarioController = new FuncionarioController();
+    private SolicitacaoController solicitacaoController = new SolicitacaoController();
+
+    public void exibirMenu() {
+        int escolha = -1;
+
         do {
-            escolha = scan.nextInt(); //Escaneia a opção escolhida peelo usuário
-            scan.nextLine(); // linha para limpar o buffer e evitar bug
+            System.out.println("\n------ MENU ------");
+            System.out.println("0. Encerrar");
+            System.out.println("1. Cadastrar Cliente");
+            System.out.println("2. Cadastrar Funcionario");
+            System.out.println("3. Registrar Solicitacao de Atendimento");
+            System.out.println("4. Realizar Proximo Atendimento");
+            System.out.println("5. Consultar Historico de Atendimentos");
+            System.out.println("6. Desfazer Ultima Operacao");
+            System.out.println("7. Consultar Fila de Atendimento");
+            System.out.println("8. Listar Clientes");
+            System.out.println("9. Listar Funcionarios");
+            System.out.println("------------------");
+            System.out.print("Digite o numero da opcao: ");
+
+            escolha = scan.nextInt();
+            scan.nextLine(); // limpar o buffer
+
             switch (escolha) {
                 case 1:
                     System.out.println("----- CLIENTE -----");
                     Registrar(escolha);
-                    System.out.println("------------------");
                     break;
                 case 2:
                     System.out.println("----- FUNCIONARIO -----");
                     Registrar(escolha);
-                    System.out.println("------------------");
                     break;
                 case 3:
-                    System.out.println("---------------------------");
-                    System.out.println("1. Para listar clientes.");
-                    System.out.println("2. Para listar funcionarios.");
-                    System.out.println("---------------------------");
-                    escolha = scan.nextInt();
-                    if (escolha == 1) {
-                        Cliente.listarTodos();
-                    }  else if (escolha == 2) {
-                        Funcionario.listarTodos();
-                    }
+                    registrarSolicitacao();
+                    break;
+                case 4:
+                    realizarAtendimento();
+                    break;
+                case 5:
+                    solicitacaoController.listarHistorico();
+                    break;
+                case 6:
+                    desfazerOperacao();
+                    break;
+                case 7:
+                    solicitacaoController.listar();
+                    break;
+                case 8:
+                    clienteController.listar();
+                    break;
+                case 9:
+                    funcionarioController.listar();
+                    break;
+                case 0:
+                    System.out.println("Encerrando o sistema...");
+                    break;
+                default:
+                    System.out.println("Opcao invalida! Tente novamente.");
+                    break;
             }
-        } while (escolha != 0); //Finaliza as entradas uma vez que o usuário digita 0
+        } while (escolha != 0);
     }
-    // Função que registra um Cliente OU Funcionário
+
     public void Registrar(int escolha) {
-        //Estrutura que decide se será inserido Cliente OU Funcionário
         System.out.print("Codigo: ");
         int codigo = scan.nextInt();
         scan.nextLine();
@@ -60,23 +80,95 @@ public class Main {
         String nome = scan.nextLine();
         System.out.print("CPF: ");
         String cpf = scan.nextLine();
+
         if (escolha == 1) {
             System.out.print("Telefone: ");
             String telefone = scan.nextLine();
-            System.out.print("Email:");
+            System.out.print("Email: ");
             String email = scan.nextLine();
+
             Cliente C = new Cliente(codigo, nome, cpf, telefone, email);
-            C.cadastrar(C);
+            clienteController.cadastrar(C); // Agora chama o CONTROLLER
 
         } else if (escolha == 2) {
             System.out.print("Matricula: ");
             String matricula = scan.nextLine();
             System.out.print("Cargo: ");
             String cargo = scan.nextLine();
+
             Funcionario F = new Funcionario(codigo, nome, cpf, matricula, cargo);
-            F.cadastrar(F);
+            funcionarioController.cadastrar(F); // Agora chama o CONTROLLER
         }
     }
+
+    public void registrarSolicitacao() {
+        System.out.println("----- NOVA SOLICITACAO -----");
+        System.out.print("Digite o codigo do cliente: ");
+        int codigoCliente = scan.nextInt();
+        scan.nextLine();
+
+        Cliente cliente = clienteController.consultar(codigoCliente);
+        if (cliente == null) {
+            System.out.println("Erro: Cliente nao encontrado. Cadastre-o primeiro.");
+            return;
+        }
+
+        System.out.print("Descricao do problema: ");
+        String descricao = scan.nextLine();
+        System.out.print("Tipo de atendimento: ");
+        String tipo = scan.nextLine();
+
+        Solicitacao s = new Solicitacao(cliente, descricao, tipo);
+        solicitacaoController.cadastrar(s);
+    }
+
+    public void realizarAtendimento() {
+        System.out.println("----- ATENDIMENTO -----");
+        System.out.println("1. Iniciar proximo da fila");
+        System.out.println("2. Finalizar atendimento atual");
+        System.out.print("Escolha: ");
+        int opcao = scan.nextInt();
+        scan.nextLine();
+
+        if (opcao == 1) {
+            System.out.print("Digite o codigo do funcionario: ");
+            int codigoFuncionario = scan.nextInt();
+            scan.nextLine();
+
+            Funcionario f = funcionarioController.consultar(codigoFuncionario);
+            if (f == null) {
+                System.out.println("Erro: Funcionario nao encontrado.");
+                return;
+            }
+
+            try {
+                solicitacaoController.iniciarAtendimento(f);
+            } catch (IllegalStateException e) {
+                System.out.println("Erro: " + e.getMessage());
+            }
+        } else if (opcao == 2) {
+            try {
+                solicitacaoController.finalizarAtendimento();
+            } catch (IllegalStateException e) {
+                System.out.println("Erro: " + e.getMessage());
+            }
+        } else {
+            System.out.println("Opcao invalida.");
+        }
+    }
+
+    public void desfazerOperacao() {
+        System.out.print("Tem certeza que deseja desfazer a ultima operacao? (S/N): ");
+        String resposta = scan.nextLine();
+        if (resposta.equalsIgnoreCase("S")) {
+            try {
+                solicitacaoController.desfazerUltimaOperacao();
+            } catch (IllegalStateException e) {
+                System.out.println("Erro: " + e.getMessage());
+            }
+        }
+    }
+
     public static void main(String[] args) {
         Main executando = new Main();
         executando.exibirMenu();

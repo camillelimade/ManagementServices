@@ -19,5 +19,8 @@ public class Cliente extends Pessoa {
     public String getEmail() {
         return email;
     }
-
+    @Override
+    public void apresentarDados() {
+        System.out.println("Cliente: " + getNome() + " | CPF: " + getCpf() + " | Tel: " + telefone + " | Email: " + email);
+    }
 }

@@ -17,4 +17,8 @@ public class Funcionario extends Pessoa {
     public String getCargo() {
         return cargo;
     }
+    @Override
+    public void apresentarDados() {
+        System.out.println("Funcionario: " + getNome() + " | CPF: " + getCpf() + " | Matricula: " + matricula + " | Cargo: " + cargo);
+    }
 }
