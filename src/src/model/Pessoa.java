@@ -11,7 +11,7 @@ public abstract class Pessoa  {
         this.cpf = cpf;
     }
 
-    public Pessoa(){
+    protected Pessoa(){
 
     }
 
@@ -26,5 +26,6 @@ public abstract class Pessoa  {
     public String getCpf() {
         return cpf;
     }
+
 
 }

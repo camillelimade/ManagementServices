@@ -2,10 +2,9 @@ package controller;
 import model.Cliente;
 import model.interfaces.Gerenciavel;
 import java.util.ArrayList;
-import java.util.List;
 
 public class ClienteController implements Gerenciavel<Cliente> {
-    private final List<Cliente> clientes = new ArrayList<>();
+    private final ArrayList<Cliente> clientes = new ArrayList<>();
 
     @Override
     public void cadastrar(Cliente clienteNovo) {
