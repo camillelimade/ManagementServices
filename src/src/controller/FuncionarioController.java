@@ -5,8 +5,6 @@ import java.util.ArrayList;
 
 public class FuncionarioController implements Gerenciavel<Funcionario> {
     private final ArrayList<Funcionario> funcionarios = new ArrayList<>();
-    // Ariel desenvolveu, e
-    // Camille adicionou validações de CPF duplicado (Regrá Negócio), e método de repetição que deixa o codigo mais limpo
     @Override
     public void cadastrar(Funcionario funcionarioNovo) {
         for (Funcionario f: funcionarios){
@@ -18,26 +16,41 @@ public class FuncionarioController implements Gerenciavel<Funcionario> {
         funcionarios.add(funcionarioNovo);
         System.out.println("Funcionário cadastrado com sucesso!");
     }
-    // Camille desenvolverá
     @Override
     public void remover(int codigo) {
-
+        if (funcionarios.isEmpty()){
+            System.out.printf("Erro: Não foram encontrados clientes cadastrados no sistema, tente novamente");
+            return;
+        }
+        for (Funcionario f: funcionarios){
+            if (f.getCodigo() == codigo){
+                funcionarios.remove(f);
+                System.out.printf("Funcionario do codigo " + codigo + ", removido com sucesso!");
+            }
+        }
+        System.out.printf("Funcionario não encontrado, verifique a listagem e tente novamente");
     }
-    // Ariel desenvolveu
     @Override
     public Funcionario consultar(int codigo) {
+        if (funcionarios.isEmpty()){
+            System.out.printf("Erro: Não foram encontrados clientes cadastrados no sistema, tente novamente");
+            return null;
+        }
         for (Funcionario f: funcionarios) {
             if (f.getCodigo() == codigo) {
                 return f;
             }
         }
+        System.out.println("Não há registro do funcionário registrado no sistema, confira a listagem e tente novamente.");
         return null;
     }
-    // Ariel desenvolveu,
-    // Camille adicionará validação de listas vazias
     @Override
     public void listar() {
         for (int i = 0; i < funcionarios.size(); i++) {
+            if (funcionarios.isEmpty()){
+                System.out.printf("Erro: Não foram encontrados funcionarios cadastrados no sistema, tente novamente");
+                return;
+            }
             Funcionario f = funcionarios.get(i);
             System.out.println("------------------");
             System.out.println("Código: " + f.getCodigo());
