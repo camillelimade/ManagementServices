@@ -51,7 +51,7 @@ public class FuncionarioController implements Gerenciavel<Funcionario> {
             System.out.println("Código: " + f.getCodigo());
             System.out.println("Nome: " + f.getNome());
             System.out.println("CPF: " + f.getCpf());
-            System.out.println("Matricula: " + f.get());
+            System.out.println("Matricula: " + f.getMatricula());
             System.out.println("Cargo: " + f.getCargo());
             System.out.println("------------------");
         }
