@@ -101,9 +101,15 @@ O sistema deve possuir, no mínimo, duas interfaces. As interfaces devem ser imp
 ## 4.5 Estrutura de dados
 O sistema possui as seguintes estruturas de dados com as aplicações respectivas:
 
-**4.5.1. Fila - Queue:** Organizar as solicitações de atendimento por ordem de chegada.
+**4.5.1. Fila - Queue:** 
 
-**4.5.2. Lista - ArrayList:** Armazenar clientes, funcionários e histórico de atendimentos.
+**Aplicado:**
+Organizar as solicitações de atendimento por ordem de chegada.
+
+**4.5.2. Lista - ArrayList:**
+
+**Aplicado:**
+Armazenar clientes, funcionários e histórico de atendimentos.
 
 Elas irão ser utilizadas com as operações de:
 - Inserção
@@ -122,5 +128,5 @@ O sistema deve seguir essas regras ao fim do desenvolvimento.
 6. **Somente atendimentos iniciados poderão ser finalizados.**
 7. **O histórico deverá preservar os atendimentos concluídos.**
 8. **O sistema deverá informar quando a fila estiver vazia.**
-9. O sistema deverá informar quando não existirem clientes ou funcionários cadastrados.
+9. **O sistema deverá informar quando não existirem clientes ou funcionários cadastrados.**
 10. As operações desfeitas deverão respeitar as regras de consistência do sistema
