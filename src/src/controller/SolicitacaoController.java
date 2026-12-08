@@ -18,35 +18,49 @@ public class SolicitacaoController implements Atendivel, Gerenciavel<Solicitacao
 
     @Override
     public void iniciarAtendimento(Funcionario funcionario){
+        //checa se emAtendimento é nulo, se nao, causa excecao
         if(emAtendimento!=null){
             throw new IllegalStateException("Ja existe um atendimento em andamento");
         }
+        //s e removida da fila
         Solicitacao s = fila.poll();
+        //checa se s e nulo, se sim, causa excecao
         if(s==null){
             throw new IllegalStateException("Nao ha solicitacoes na fila");
         }
+        //o funcionario passado como parametro e associado a s
         s.setFuncionarioAtendente(funcionario);
+        //s muda de status
         s.setStatus(StatusSolicitacao.EM_ANDAMENTO);
+        //emAtendimento passa a ser s
         emAtendimento = s;
+        //atendimento e incluso na pilha para desfazer processo
         pilhaDesfazer.push(s);
         System.out.println("Atendimento iniciado por: " + funcionario.getNome());
     }
 
     @Override
     public void finalizarAtendimento(){
+        //checa se atendimento e nulo, se sim, causa excecao
         if(emAtendimento==null){
             throw new IllegalStateException("Nenhum atendimento em andamento");
         }
+        //muda o status da solicitacao para concluido e chama LocalDateTime.now()
         emAtendimento.concluir();
+        //solicitacao e adicionada ao historico
         historico.add(emAtendimento);
+        //emAtenimento volta a ser nulo para iniciar outro atendimento futuro
         emAtendimento = null;
         System.out.println("Atendimento finalizado e salvo no histórico com sucesso!");
     }
     public void desfazerUltimaOperacao(){
+        //checa se a pilha esta vazia, se sim, causa excecao
         if (pilhaDesfazer.isEmpty()){
             throw new IllegalStateException("Não há operações para desfazer.");
         }
+        //remove s da pilha
         Solicitacao s = pilhaDesfazer.pop();
+        //valida se a operacao pode ser desfeita
         if (s.getStatus() == StatusSolicitacao.CONCLUIDO){
             pilhaDesfazer.push(s);
             throw new IllegalStateException("Nao é possível desfazer um atendimento já concluído");
@@ -82,7 +96,7 @@ public class SolicitacaoController implements Atendivel, Gerenciavel<Solicitacao
         }
         System.out.println("---- FILA DE ATENDIMENTO ----");
         for(Solicitacao s : fila){
-            //  usanod a referencia do objeto Cliente
+            //  usando a referencia do objeto Cliente
             System.out.println("ID: " + s.getId());
             System.out.println("Cliente: " + s.getCliente().getNome());
             System.out.println("Tipo: " + s.getTipo());
@@ -90,19 +104,12 @@ public class SolicitacaoController implements Atendivel, Gerenciavel<Solicitacao
         }
     }
 
-    public Solicitacao consultarHistorico(int numeroSolicitacao){
-        for(Solicitacao s : historico){
-            if(s.getId() == numeroSolicitacao){
-                return s;
-            }
-        }
-        return null;
-    }
-
     public String detalharAtendimento(Solicitacao s){
+        //verifica se a solicitacao existe
         if (s == null) {
             return "Atendimento não encontrado.";
         }
+        //trata funcionario e data, "?" para o caso verdadeiro e ":" para falso
         String nomeFuncionario = (s.getFuncionarioAtendente() != null) ? s.getFuncionarioAtendente().getNome() : "Não atribuído";
         String dataRealizacao = (s.getDataRealizacao() != null) ? s.getDataRealizacao().toString() : "Em aberto";
 
