@@ -14,7 +14,6 @@ public abstract class Pessoa  {
     protected Pessoa(){
 
     }
-    public abstract void apresentarDados();
 
     public int getCodigo() {
         return codigo;
@@ -28,5 +27,17 @@ public abstract class Pessoa  {
         return cpf;
     }
 
+    public void setCodigo(int codigo) {
+        this.codigo = codigo;
+    }
 
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public void setCpf(String cpf) {
+        this.cpf = cpf;
+    }
+
+    public abstract void apresentarDados();
 }

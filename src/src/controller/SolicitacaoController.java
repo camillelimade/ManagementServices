@@ -11,7 +11,7 @@ public class SolicitacaoController implements Atendivel, Gerenciavel<Solicitacao
     private Solicitacao emAtendimento;
 
     public SolicitacaoController(ClienteController clienteController, FuncionarioController funcionarioController) {
-        
+
     }
 
     public SolicitacaoController() {

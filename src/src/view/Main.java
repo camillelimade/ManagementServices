@@ -86,18 +86,26 @@ public class Main {
             String telefone = scan.nextLine();
             System.out.print("Email: ");
             String email = scan.nextLine();
-
             Cliente C = new Cliente(codigo, nome, cpf, telefone, email);
-            clienteController.cadastrar(C); // Agora chama o CONTROLLER
+
+            if (clienteController.existeCpf(C.getCpf()) || funcionarioController.existeCpf(C.getCpf())) {
+                System.out.println("Erro! Este CPF já foi registrado!");
+            } else {
+                clienteController.cadastrar(C); // Agora chama o CONTROLLER
+            }
 
         } else if (escolha == 2) {
             System.out.print("Matricula: ");
             String matricula = scan.nextLine();
             System.out.print("Cargo: ");
             String cargo = scan.nextLine();
-
             Funcionario F = new Funcionario(codigo, nome, cpf, matricula, cargo);
-            funcionarioController.cadastrar(F); // Agora chama o CONTROLLER
+
+            if (clienteController.existeCpf(F.getCpf()) || funcionarioController.existeCpf(F.getCpf())) {
+                System.out.println("Erro! Este CPF já foi registrado!");
+            } else {
+                funcionarioController.cadastrar(F);
+            }
         }
     }
 

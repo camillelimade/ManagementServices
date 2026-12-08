@@ -1,18 +1,23 @@
 package controller;
+import model.Cliente;
 import model.Funcionario;
+import model.Pessoa;
 import model.interfaces.Gerenciavel;
 import java.util.ArrayList;
 
 public class FuncionarioController implements Gerenciavel<Funcionario> {
     private final ArrayList<Funcionario> funcionarios = new ArrayList<>();
-    @Override
-    public void cadastrar(Funcionario funcionarioNovo) {
+    public boolean existeCpf (String cpf) {
         for (Funcionario f: funcionarios){
-            if (f.getCpf().equalsIgnoreCase(funcionarioNovo.getCpf())){
-                System.out.printf("Erro: Já existe um funcionario com esse CPF, tente novamente");
-                return;
+            if (f.getCpf().equalsIgnoreCase(cpf)){
+                return true;
             }
         }
+        return false;
+    }
+
+    @Override
+    public void cadastrar(Funcionario funcionarioNovo) {
         funcionarios.add(funcionarioNovo);
         System.out.println("Funcionário cadastrado com sucesso!");
     }
@@ -28,7 +33,7 @@ public class FuncionarioController implements Gerenciavel<Funcionario> {
     @Override
     public Funcionario consultar(int codigo) {
         if (funcionarios.isEmpty()){
-            System.out.printf("Erro: Não foram encontrados clientes cadastrados no sistema, tente novamente");
+            System.out.printf("Erro: Não foram encontrados funcionários cadastrados no sistema, tente novamente");
             return null;
         }
         for (Funcionario f: funcionarios) {
@@ -45,17 +50,11 @@ public class FuncionarioController implements Gerenciavel<Funcionario> {
                 System.out.printf("Erro: Não foram encontrados funcionarios cadastrados no sistema, tente novamente");
                 return;
             }
-        for (int i = 0; i < funcionarios.size(); i++) {
-            Funcionario f = funcionarios.get(i);
-            System.out.println("------------------");
-            System.out.println("Código: " + f.getCodigo());
-            System.out.println("Nome: " + f.getNome());
-            System.out.println("CPF: " + f.getCpf());
-            System.out.println("Matricula: " + f.getMatricula());
-            System.out.println("Cargo: " + f.getCargo());
-            System.out.println("------------------");
+            for (Funcionario f: funcionarios) {
+                f.apresentarDados();
+            }
         }
-    }
+
     public boolean existeFuncionario(int codigo){
         if (consultar(codigo) == null){
             System.out.printf("Funcionário com código " + codigo + ", não encontrado");
