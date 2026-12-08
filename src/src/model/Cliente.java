@@ -20,6 +20,14 @@ public class Cliente extends Pessoa {
         return email;
     }
 
+    public void setTelefone(String telefone) {
+        this.telefone = telefone;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     @Override
     public void apresentarDados(){
             System.out.println("------------------");
